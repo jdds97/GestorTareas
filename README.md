@@ -1,78 +1,50 @@
-# GestorTareas
-## Ejecución Local
+# Task manager
 
-### Prerrequisitos
-- Docker y Docker Compose
-- Git
+You sign up, and you get your own list of tasks with a status and a due date. The API is Django REST Framework with JWT, and the web is Next.js. I wrote it in two days in January 2025. The app is in Spanish.
 
-### Pasos para ejecutar localmente
-1. Clonar el repositorio
-```bash
-git clone https://github.com/jdds97/GestorTareas.git
-cd GestorTareas
-```
+## What I found when I came back
 
-2. Configurar variables de entorno
+In December 2026 I read it again and wrote the first tests. Five of the nine failed.
+
+- **An overdue task couldn't be completed.** The API rejected any past due date, even one the task already had, so the tasks you most want to close were the ones you couldn't.
+- **Wrong data gave a 500 instead of a 400.** The view raised Django's `ValidationError`, not the one from REST Framework.
+- **Edit and delete were broken on the task page.** The links went to `/tasks/undefined/edit`. TypeScript already knew, but the production build didn't pass. Now it does.
+
+## Rules
+
+| Rule | Result |
+| --- | --- |
+| You only see your own tasks | `404` for the tasks of others |
+| A new due date can't be in the past | `400`, and nothing changes |
+| A task in progress can't be deleted | `400` |
+
+## Run it
+
+You need Docker.
+
 ```bash
 cp backend/.env.example backend/.env
 cp frontend/.env.example frontend/.env
-```
-
-3. Iniciar servicios con Docker Compose
-```bash
 ./docker/start.sh
-```
-4. Si hiciera falta cambiar los permisos para iniciar el entorno docker
-```bash
-sudo chmod +x ./docker/start.sh
-```
-#### Pasos para iniciar backend
-1. Ejecutar comandos en el contenedor de backend
-```bash
-docker compose exec backend bash
-```
-2. Ejecutar migraciones y crear superusuario
-```bash
-make migrations
-make migrate
-make superuser
-```
-3. Iniciar servidor de desarrollo
-```bash
-make uwsgi  
+docker compose exec backend make migrate uwsgi
 ```
 
-#### Pasos para iniciar frontend
-1. Ejecutar comandos en el contenedor de frontend
+In another terminal:
+
 ```bash
-docker compose exec -u node frontend bash
-```
-2. Iniciar servidor de desarrollo
-```bash
-make dev
+docker compose exec -u node frontend make dev
 ```
 
-La aplicación estará disponible en:
-- Frontend: http://localhost:3000
-- Backend API: http://localhost:8000
-- Nginx: http://localhost:8080
+Then open <http://localhost:8080>.
 
-## Arquitectura
+## Tests
 
-### Backend (Django + Django REST Framework)
-- API RESTful
-- Autenticación JWT
-- Base de datos PostgreSQL
-- Modelos:
-    - User (autenticación)
-    - Task (gestión de tareas)
+```bash
+cd backend
+pipenv sync
+pipenv run python manage.py test apps.api --settings=config.settings.test
+```
 
-### Frontend (Next.js)
-- Autenticación con NextAuth.js
-- Interfaz de usuario moderna y responsiva
-- Comunicación con backend mediante API REST
+## Not included
 
-### Infraestructura
-- Nginx como proxy reverso
-- Contenedores Docker para cada servicio
-- Volúmenes persistentes para datos y archivos estáticos
+The web doesn't use the new token after a refresh, so after an hour you have to sign in again. There are no tests for the web, only types and the build.
