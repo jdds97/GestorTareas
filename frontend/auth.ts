@@ -1,5 +1,5 @@
 import axios, {AxiosResponse} from 'axios';
-import type {NextAuthConfig,NextAuthResult} from 'next-auth';
+import type {NextAuthConfig, NextAuthResult} from 'next-auth';
 import type {JWT} from 'next-auth/jwt';
 import NextAuth from 'next-auth';
 import CredentialsProvider from 'next-auth/providers/credentials';
@@ -146,7 +146,6 @@ export const config = {
         maxAge: BACKEND_REFRESH_TOKEN_LIFETIME,
     },
     theme: {
-        logo: '/tasks-management.jpeg',
         buttonText: '#FFFFFF',
         brandColor: '#FF5500',
         colorScheme: 'light',

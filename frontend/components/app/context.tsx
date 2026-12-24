@@ -8,16 +8,16 @@ type GlobalState = {
     selectedTask?: Task;
     setTasks: (tasks?: Task[]) => void;
     setSelectedTask: (task?: Task) => void;
-}
+};
 
 // Crea el store(gestor de estado) con persistencia usando zustand
 export const useStore = create<GlobalState>()(
     persist(
-        (set) => ({
+        set => ({
             tasks: undefined,
             selectedTask: undefined,
-            setTasks: (tasks) => set({tasks}),
-            setSelectedTask: (selectedTask) => set({selectedTask}),
+            setTasks: tasks => set({tasks}),
+            setSelectedTask: selectedTask => set({selectedTask}),
         }),
         {
             name: 'task-store', // Nombre para identificar en localStorage

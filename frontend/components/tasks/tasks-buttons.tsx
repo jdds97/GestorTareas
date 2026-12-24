@@ -1,6 +1,6 @@
-import { Eye, SquarePen, Trash2 } from 'lucide-react';
+import {Eye, SquarePen, Trash2} from 'lucide-react';
 import CustomLink from '@/components/ui/custom-link';
-import { Task } from '@/types/types';
+import {Task} from '@/types/types';
 
 // Tipos comunes para los props de los componentes de tareas
 interface TaskButtonProps {
@@ -24,7 +24,7 @@ export function CreateTask() {
 }
 
 // Componente para ver los detalles de una tarea
-export function ViewTask({ task, handleSelected, message }: TaskButtonProps) {
+export function ViewTask({task, handleSelected, message}: TaskButtonProps) {
     return (
         <CustomLink
             href={`/tasks/${task?.id}`}
@@ -39,7 +39,7 @@ export function ViewTask({ task, handleSelected, message }: TaskButtonProps) {
 }
 
 // Componente para editar una tarea existente
-export function EditTask({ task, handleSelected, message }: TaskButtonProps) {
+export function EditTask({task, handleSelected, message}: TaskButtonProps) {
     return (
         <CustomLink
             href={`/tasks/${task?.id}/edit`}
@@ -54,7 +54,7 @@ export function EditTask({ task, handleSelected, message }: TaskButtonProps) {
 }
 
 // Componente para eliminar una tarea
-export function DeleteTask({ task, handleSelected, message }: TaskButtonProps) {
+export function DeleteTask({task, handleSelected, message}: TaskButtonProps) {
     return (
         <CustomLink
             href={`/tasks/${task?.id}/delete`}

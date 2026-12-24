@@ -54,8 +54,8 @@ export default function TaskList({tasks}: TaskListProps) {
                     <CardSection title="Nombre" content={task.titulo} />
                     <CardSection title="Descripción" content={task.descripcion} />
                     <CardSection title="Estado" content={task.estado} />
-                    <CardSection title="Fecha Vencimiento" content={task.fecha_vencimiento} />
-                    
+                    <CardSection title="Fecha Vencimiento" content={task.fecha_vencimiento ?? 'Sin fecha'} />
+
                     <CardFooter>
                         <div className="flex gap-3">
                             <ViewTask task={task} handleSelected={handleSelected} />

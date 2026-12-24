@@ -7,9 +7,9 @@ export interface Task {
     titulo: string;
     descripcion: string;
     estado: 'pending' | 'in_progress' | 'completed';
-    fecha_vencimiento: Date | null;
-    creado_en: Date;
-    actualizado_en: Date;
+    fecha_vencimiento: string | null;
+    creado_en: string;
+    actualizado_en: string;
     usuario: UserSession;
 }
 export interface CredentialsInput {

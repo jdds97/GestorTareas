@@ -3,11 +3,12 @@ import {redirect} from 'next/navigation';
 import {auth, signIn, signOut} from 'auth';
 import {taskSchema} from './schemas';
 import {deleteRequest, patchRequest, postRequest} from './request';
-import {Task,UserSession} from '@/types/types';
+import {Task, UserSession} from '@/types/types';
 
 // Obtiene el token de acceso del usuario autenticado
 export async function getToken() {
     const session: UserSession|null = await auth();
+
     return session?.user?.access;
 }
 
@@ -31,13 +32,7 @@ export async function registerAction(formData: FormData) {
         password2: formData.get('password'),
     };
 
-    await postRequest(
-        {endpoint: '/api/auth/register/'}, 
-        '', 
-        userData, 
-        {path: '/'}, 
-        { endpoint: '/api/auth/register/', token: '', path: '/', data: userData }
-    );
+    await postRequest({endpoint: '/api/auth/register/', token: '', path: '/', data: userData});
     redirect('/auth/signin');
 }
 
@@ -51,16 +46,10 @@ export async function taskCreateAction(formData: FormData) {
         descripcion: formData.get('descripcion'),
         estado: formData.get('estado') ?? 'pending',
         fecha_vencimiento: formData.get('fecha_vencimiento'),
-        usuario: Number(id)
+        usuario: Number(id),
     });
 
-    await postRequest(
-        {endpoint: '/api/tasks/'}, 
-        token, 
-        nuevaTask, 
-        {path: '/tasks'}, 
-        { endpoint: '/api/tasks/', token, path: '/tasks', data: nuevaTask }
-    );
+    await postRequest({endpoint: '/api/tasks/', token, path: '/tasks', data: nuevaTask});
     redirect('/tasks');
 }
 
@@ -73,14 +62,14 @@ export async function taskEditAction(formData: FormData, tarea: Task) {
         descripcion: formData.get('descripcion') ?? tarea.descripcion,
         estado: formData.get('estado') ?? tarea.estado,
         fecha_vencimiento: formData.get('fecha_vencimiento') ?? tarea.fecha_vencimiento,
-        usuario: Number(id)
+        usuario: Number(id),
     });
 
     await patchRequest({
         endpoint: `/api/tasks/${tarea.id}/`,
         token,
         path: '/tasks',
-        data: updatedTarea
+        data: updatedTarea,
     });
     redirect('/tasks');
 }
@@ -93,7 +82,7 @@ export async function taskDeleteAction(tarea: Task) {
         endpoint: `/api/tasks/${tarea.id}/`,
         token,
         path: '/tasks',
-        data: tarea
+        data: tarea,
     });
     redirect('/tasks');
 }

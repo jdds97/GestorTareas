@@ -1,7 +1,6 @@
 'use client';
 import React from 'react';
 import {useSession} from 'next-auth/react';
-import Image from 'next/image';
 import {MoonIcon} from '@/public/MoonIcon';
 import {SunIcon} from '@/public/SunIcon';
 import {
@@ -17,7 +16,7 @@ import {
     DropdownTrigger,
     Dropdown,
     DropdownMenu,
-    Avatar
+    Avatar,
 } from '@nextui-org/react';
 import {SignIn} from '@/components/app/auth-components';
 import CustomLink from '@/components/ui/custom-link';
@@ -25,33 +24,22 @@ import {Button} from '@/components/ui/button';
 import {UserSession} from '@/types/types';
 // Constantes movidas fuera del componente para evitar recreaciones
 const NAVIGATION = [
-    { name: 'Home', href: '/' },
-    { name: 'Tareas', href: '/tasks' },
+    {name: 'Home', href: '/'},
+    {name: 'Tareas', href: '/tasks'},
 ] as const;
 
-const LOGO_CONFIG = {
-    src: '/tasks-management.jpeg',
-    alt: 'logo',
-    width: 100,
-    height: 50,
-} as const;
-
 export default function MainNav() {
-    const {data: session} = useSession() as { data: UserSession | null };
+    const {data: session} = useSession() as {data: UserSession | null};
     const [isMenuOpen, setIsMenuOpen] = React.useState(false);
 
     // Función separada para manejar el tema oscuro
     const handleThemeToggle = (checked: boolean) => {
-        if (checked) {
-            document.documentElement.classList.toggle('dark');
-        } else {
-            document.documentElement.classList.remove('dark');
-        }
+        document.documentElement.classList.toggle('dark', checked);
     };
 
     // Función separada para la navegación
     const handleRegisterClick = () => window.location.href = '/register';
-    console.log(session?.user);
+
     return (
         <Navbar
             className="bg-primary"
@@ -67,9 +55,7 @@ export default function MainNav() {
             {/* Contenido principal de la navbar */}
             <NavbarContent className="hidden sm:flex gap-4" justify="center">
                 <NavbarBrand>
-                    <CustomLink href="/">
-                        <Image {...LOGO_CONFIG} />
-                    </CustomLink>
+                    <CustomLink className="font-bold" href="/">Tareas</CustomLink>
                 </NavbarBrand>
                 {NAVIGATION.map(({name, href}) => (
                     <NavbarItem key={name}>
@@ -99,7 +85,7 @@ export default function MainNav() {
                     color="warning"
                     startContent={<SunIcon />}
                     endContent={<MoonIcon />}
-                    onChange={handleThemeToggle}
+                    onValueChange={handleThemeToggle}
                 >
                     Dark mode
                 </Switch>

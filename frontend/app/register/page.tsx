@@ -1,11 +1,11 @@
-import { FC } from 'react';
+import {FC} from 'react';
 
 import FormButton from '@/components/ui/form-button';
-import { registerAction } from '@/lib/actions';
+import {registerAction} from '@/lib/actions';
 
 const RegisterPage: FC = () => {
-    const inputClasses = "mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 shadow-sm focus:border-primary focus:outline-none focus:ring-primary";
-    const labelClasses = "block text-sm font-medium text-gray-700";
+    const inputClasses = 'mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 shadow-sm focus:border-primary focus:outline-none focus:ring-primary';
+    const labelClasses = 'block text-sm font-medium text-gray-700';
 
     const formFields = [
         {
@@ -24,6 +24,7 @@ const RegisterPage: FC = () => {
             type: 'password',
         },
     ];
+
     return (
         <main className="min-h-screen flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
             <div className="max-w-md w-full space-y-8">
@@ -38,7 +39,7 @@ const RegisterPage: FC = () => {
                 </header>
 
                 <form action={registerAction} className="mt-8 space-y-6">
-                    {formFields.map(({ id, label, type }) => (
+                    {formFields.map(({id, label, type}) => (
                         <div key={id}>
                             <label htmlFor={id} className={labelClasses}>
                                 {label}

@@ -9,7 +9,7 @@ type TasksPageProps = {
     searchParams?: {
         query?: string
     }
-}
+};
 
 export default function TasksPage({searchParams = {}}: TasksPageProps) {
     // Utilizamos el operador de coalescencia nulo para una sintaxis más limpia
@@ -20,7 +20,7 @@ export default function TasksPage({searchParams = {}}: TasksPageProps) {
             <h2 className="text-xl font-bold tracking-tight text-primary sm:text-4xl p-3">
                 Tareas
             </h2>
-            
+
             <div className="mt-4 flex items-center justify-between gap-1 md:mt-8 mb-2 p-3">
                 <SearchBar placeholder="Buscar tarea..." />
                 <CreateTask />

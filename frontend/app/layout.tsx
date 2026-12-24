@@ -1,10 +1,10 @@
 import '@/styles/globals.css';
-import { Providers } from './provider';
+import {Providers} from './provider';
 import Header from '@/components/app/header';
 
 // Componente principal del layout que envuelve toda la aplicación
 // Proporciona la estructura HTML básica y componentes comunes
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default function RootLayout({children}: {children: React.ReactNode}) {
     return (
         <html lang="en">
             <head>

@@ -1,12 +1,12 @@
 'use client';
 
-import { useRef } from 'react';
-import { useRouter } from 'next/navigation';
-import { Input } from '@nextui-org/input';
-import { Select, SelectItem } from '@nextui-org/select';
+import {useRef} from 'react';
+import {useRouter} from 'next/navigation';
+import {Input} from '@nextui-org/input';
+import {Select, SelectItem} from '@nextui-org/select';
 import FormButton from '@/components/ui/form-button';
-import { useStore } from '@/components/app/context';
-import { Task } from '@/lib/types';
+import {useStore} from '@/components/app/context';
+import {Task} from '@/types/types';
 
 
 interface TaskFormProps {
@@ -17,21 +17,21 @@ interface TaskFormProps {
 
 // Constantes fuera del componente para evitar recreaciones innecesarias
 const STATUS_CHOICES = [
-    { value: 'pending', label: 'Pendiente' },
-    { value: 'in_progress', label: 'En Progreso' },
-    { value: 'completed', label: 'Completada' }
+    {value: 'pending', label: 'Pendiente'},
+    {value: 'in_progress', label: 'En Progreso'},
+    {value: 'completed', label: 'Completada'},
 ] as const;
 
-export default function TaskForm({ handleAction, task, message }: TaskFormProps) {
+export default function TaskForm({handleAction, task, message}: TaskFormProps) {
     const router = useRouter();
     const formRef = useRef<HTMLFormElement>(null);
-    const { tasks, setTasks } = useStore();
+    const {tasks, setTasks} = useStore();
 
-    const handleSubmit = async () => {
+    const handleSubmit = async() => {
         if (!formRef.current) return;
-        
+
         const formData = new FormData(formRef.current);
-        
+
         // Si existe una tarea, actualizamos
         if (task) {
             handleAction?.(formData, task);
@@ -39,12 +39,12 @@ export default function TaskForm({ handleAction, task, message }: TaskFormProps)
         }
 
         // Creación de nueva tarea
-        const newTask: Task = {
+        const newTask = {
             titulo: formData.get('titulo') as string,
             descripcion: formData.get('descripcion') as string,
             estado: formData.get('estado') as string,
             fecha_vencimiento: formData.get('fecha_vencimiento') as string,
-        };
+        } as Task;
 
         handleAction?.(formData, newTask);
         setTasks([...tasks ?? [], newTask]);
@@ -72,7 +72,7 @@ export default function TaskForm({ handleAction, task, message }: TaskFormProps)
                 color="primary"
                 defaultValue={task?.descripcion}
             />
-            <Select 
+            <Select
                 label="Estado"
                 name="estado"
                 placeholder="Seleccione el estado"
@@ -81,7 +81,7 @@ export default function TaskForm({ handleAction, task, message }: TaskFormProps)
                 defaultSelectedKeys={task ? [task.estado] : undefined}
                 isRequired
             >
-                {STATUS_CHOICES.map((status) => (
+                {STATUS_CHOICES.map(status => (
                     <SelectItem key={status.value} value={status.value}>
                         {status.label}
                     </SelectItem>
@@ -93,11 +93,11 @@ export default function TaskForm({ handleAction, task, message }: TaskFormProps)
                 name="fecha_vencimiento"
                 labelPlacement="outside"
                 color="primary"
-                defaultValue={task?.fecha_vencimiento}
+                defaultValue={task?.fecha_vencimiento ?? undefined}
             />
             <div className="flex gap-4">
-                <FormButton 
-                    message={message} 
+                <FormButton
+                    message={message}
                     className="bg-secondary text-white rounded-md flex-1"
                 />
                 <FormButton

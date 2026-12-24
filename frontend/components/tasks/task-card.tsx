@@ -1,12 +1,12 @@
-import { Card, CardHeader, CardBody, CardFooter } from '@nextui-org/card';
-import { Task } from '@/types/types';
+import {Card, CardHeader, CardBody, CardFooter} from '@nextui-org/card';
+import {Task} from '@/types/types';
 
 interface TaskCardProps {
     tarea: Task | undefined;
 }
 
 // Componente que muestra los detalles de una tarea en formato de tarjeta
-export default function TaskCard({ tarea }: TaskCardProps) {
+export default function TaskCard({tarea}: TaskCardProps) {
     if (!tarea) return null; // Evita renderizar si no hay tarea
 
     return (

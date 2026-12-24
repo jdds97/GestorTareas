@@ -1,6 +1,6 @@
 'use client';
 
-import { useFormStatus } from 'react-dom';
+import {useFormStatus} from 'react-dom';
 
 // Interfaz que define las propiedades que recibe el componente
 interface FormButtonProps {
@@ -10,12 +10,12 @@ interface FormButtonProps {
 }
 
 // Componente de botón para formularios que maneja estados de carga
-const FormButton = ({ message, className, action }: FormButtonProps) => {
+const FormButton = ({message, className, action}: FormButtonProps) => {
     // Hook que proporciona el estado de carga del formulario
-    const { pending } = useFormStatus();
+    const {pending} = useFormStatus();
 
     return (
-        <button 
+        <button
             className={className}
             type="submit"
             disabled={pending}

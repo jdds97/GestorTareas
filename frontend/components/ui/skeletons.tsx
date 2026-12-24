@@ -23,7 +23,7 @@ export function CardSkeleton() {
 export function CardsSkeleton() {
     return (
         <>
-            {Array.from({ length: 4 }, (_, index) => (
+            {Array.from({length: 4}, (_, index) => (
                 <CardSkeleton key={index} />
             ))}
         </>

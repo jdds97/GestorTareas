@@ -5,7 +5,7 @@ import {ListTodo} from 'lucide-react';
 type Feature = {
     name: string;
     description: string;
-    icon: React.ComponentType<{ className?: string }> // Tipo específico para el icono
+    icon: React.ComponentType<{className?: string}> // Tipo específico para el icono
 };
 
 // Elemento único de característica ya que solo tenemos uno
@@ -36,9 +36,9 @@ export default function RootPage() {
                             <dl className="mt-10 max-w-xl space-y-8 text-base leading-7 text-gray-600">
                                 <div className="relative pl-9">
                                     <dt className="inline font-semibold text-primary">
-                                        <feature.icon 
-                                            className="absolute left-1 top-1 h-5 w-5 text-primary" 
-                                            aria-hidden="true" 
+                                        <feature.icon
+                                            className="absolute left-1 top-1 h-5 w-5 text-primary"
+                                            aria-hidden="true"
                                         />
                                         {feature.name}
                                     </dt>
