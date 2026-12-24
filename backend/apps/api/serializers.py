@@ -1,3 +1,5 @@
+import datetime
+
 from rest_framework import serializers
 from rest_framework_simplejwt.serializers import TokenObtainPairSerializer
 
@@ -29,6 +31,25 @@ class TaskSerializer(serializers.ModelSerializer):
         if not 3 <= len(value) <= 200:
             raise serializers.ValidationError(
                 "El título debe tener entre 3 y 200 caracteres"
+            )
+        return value
+
+    def validate_descripcion(self, value):
+        if len(value) > 1000:
+            raise serializers.ValidationError(
+                "La descripción no puede exceder los 1000 caracteres"
+            )
+        return value
+
+    def validate_fecha_vencimiento(self, value):
+        """
+        No deja poner una fecha pasada, pero sí conservar la que ya tenía:
+        una tarea vencida se tiene que poder completar.
+        """
+        actual = self.instance.fecha_vencimiento if self.instance else None
+        if value and value != actual and value < datetime.date.today():
+            raise serializers.ValidationError(
+                "La fecha de vencimiento no puede ser en el pasado"
             )
         return value
 

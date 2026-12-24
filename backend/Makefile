@@ -50,3 +50,6 @@ clean_migrations:
 
 # Comando para reiniciar migraciones
 reset_migrations: clean_migrations migrations migrate 
+.PHONY: test
+test:
+	$(MANAGE) test apps.api --settings=config.settings.test
