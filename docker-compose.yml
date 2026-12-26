@@ -1,101 +1,41 @@
+# These passwords are only for your machine: the ports are open to localhost and nothing else.
 services:
-  nginx:
-    container_name: "${COMPOSE_PROJECT_NAME:-taskmanager}_nginx"
-    restart: "${DOCKER_RESTART_POLICY:-always}"
-    build:
-      context: docker/nginx
-    expose:
-      - "80"
-    ports:
-      - "8080:80"
-    volumes:
-      - backend_static:/srv/api/
-    depends_on:
-      - frontend
-      - backend
-    networks:
-      - app-network
-
   db:
-    container_name: "${COMPOSE_PROJECT_NAME:-taskmanager}_postgres"
-    image: postgres:15
-    restart: "${DOCKER_RESTART_POLICY:-always}"
+    image: postgres:17-alpine
     environment:
-      POSTGRES_DB: "${DB_NAME:-task_management}"
-      POSTGRES_USER: "${DB_USER:-postgres}"
-      POSTGRES_PASSWORD: "${DB_PASSWORD:-postgres}"
-    expose:
-      - "5432"
+      POSTGRES_DB: tasks
+      POSTGRES_USER: tasks
+      POSTGRES_PASSWORD: tasks
     volumes:
       - postgres_data:/var/lib/postgresql/data
-      - ./docker/postgres/initdb.d:/docker-entrypoint-initdb.d
-    networks:
-      - app-network
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      test: ["CMD-SHELL", "pg_isready -U tasks"]
       interval: 5s
-      timeout: 5s
-      retries: 5
+      retries: 10
 
   backend:
-    container_name: "${COMPOSE_PROJECT_NAME:-taskmanager}_backend"
-    build: 
-      context: ./backend
-      dockerfile: Dockerfile
-      target: test-runner
-    restart: "${DOCKER_RESTART_POLICY:-always}"
-    volumes:
-      - ./backend:/app
-      - backend_static:/srv/django/static
-      - backend_media:/srv/django/media
-    env_file: ./backend/.env
-    expose:
-      - "8000"
+    build: ./backend
+    environment:
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:-only-for-your-machine-change-it-anywhere-else}
+      DJANGO_ALLOWED_HOSTS: localhost,backend
+      DB_HOST: db
+      DB_NAME: tasks
+      DB_USER: tasks
+      DB_PASSWORD: tasks
     ports:
-      - "8000:8000"
+      - "127.0.0.1:8000:8000"
     depends_on:
       db:
         condition: service_healthy
-    networks:
-      - app-network
-
-    command: /app/docker/dummy-server.sh
 
   frontend:
-    container_name: "${COMPOSE_PROJECT_NAME:-taskmanager}_frontend"
-    build:
-      context: ./frontend
-      dockerfile: Dockerfile
-      target: test-runner
-    restart: "${DOCKER_RESTART_POLICY:-always}"
-    volumes:
-      - ./frontend:/app
-    # Esta configuración es para desarrollo local
-    env_file: ./frontend/.env
-    # Iniciamos como usuario root y añadimos la capacidad CAP_SYS_ADMIN
-    # Esto es necesario para poder montar el directorio node_modules dentro del contenedor
-    # sobre los archivos montados desde el host
-    user: root
-    cap_add: [SYS_ADMIN]
-    security_opt:
-      # Se requiere desactivar apparmor para permitir montajes dentro del contenedor
-      # Esto es necesario para el correcto funcionamiento de node_modules
-      - "apparmor=unconfined"
-    expose:
-      - "3000"
+    build: ./frontend
+    environment:
+      API_URL: http://backend:8000
     ports:
-      - "3000:3000"
+      - "127.0.0.1:3000:3000"
     depends_on:
       - backend
-    networks:
-      - app-network
-    command: /app/docker/dummy-server.sh
-
-networks:
-  app-network:
-    driver: bridge
 
 volumes:
   postgres_data:
-  backend_static:
-  backend_media:

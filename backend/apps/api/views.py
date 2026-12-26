@@ -17,5 +17,5 @@ class TaskViewSet(viewsets.ModelViewSet):
 
     def perform_destroy(self, instance):
         if instance.estado == 'in_progress':
-            raise ValidationError({'error': 'No se puede eliminar una tarea en progreso'})
+            raise ValidationError({'non_field_errors': ['No se puede eliminar una tarea en progreso']})
         instance.delete()

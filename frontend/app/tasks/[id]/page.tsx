@@ -1,32 +1,21 @@
-'use client';
+import { notFound } from 'next/navigation';
+import DeleteTask from '@/components/delete-task';
+import TaskForm from '@/components/task-form';
+import { api } from '@/lib/api';
+import { requireToken } from '@/lib/session';
+import { Task } from '@/lib/tasks';
 
-import {redirect} from 'next/navigation';
-import {useStore} from '@/components/app/context';
-import {DeleteTask, EditTask} from '@/components/tasks/tasks-buttons';
-import TaskCard from '@/components/tasks/task-card';
+export default async function TaskPage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  if (!/^\d+$/.test(id)) notFound();
 
-export default function TaskDetailPage() {
-    // Obtenemos la tarea seleccionada del store global
-    const {selectedTask} = useStore();
+  const result = await api<Task>(`tasks/${id}/`, { token: await requireToken() });
+  if (!result.ok) notFound();
 
-    // Redirección temprana si no hay tarea seleccionada
-    if (!selectedTask) {
-        redirect('/tasks');
-    }
-
-    return (
-        <main className="flex flex-col items-center justify-center my-5">
-            <TaskCard tarea={selectedTask} />
-            <div className="flex gap-3 mt-2">
-                <EditTask
-                    task={selectedTask}
-                    message="Editar tarea"
-                />
-                <DeleteTask
-                    task={selectedTask}
-                    message="Eliminar tarea"
-                />
-            </div>
-        </main>
-    );
+  return (
+    <>
+      <TaskForm task={result.data} />
+      <DeleteTask id={result.data.id} title={result.data.titulo} />
+    </>
+  );
 }

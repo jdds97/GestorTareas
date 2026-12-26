@@ -65,6 +65,7 @@ class TaskApiTests(APITestCase):
         task = self.task(estado='in_progress')
         response = self.client.delete(f'/api/tasks/{task.id}/')
         self.assertEqual(response.status_code, 400)
+        self.assertEqual(response.json(), {'non_field_errors': ['No se puede eliminar una tarea en progreso']})
         self.assertTrue(Task.objects.filter(id=task.id).exists())
 
     def test_a_pending_task_can_be_deleted(self):

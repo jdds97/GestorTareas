@@ -1,24 +1,34 @@
-import '@/styles/globals.css';
-import {Providers} from './provider';
-import Header from '@/components/app/header';
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { ReactNode } from 'react';
+import { logout } from '@/lib/actions';
+import { getUsername } from '@/lib/session';
+import './globals.css';
 
-// Componente principal del layout que envuelve toda la aplicación
-// Proporciona la estructura HTML básica y componentes comunes
-export default function RootLayout({children}: {children: React.ReactNode}) {
-    return (
-        <html lang="en">
-            <head>
-                <meta charSet="utf-8" />
-                <meta name="viewport" content="width=device-width, initial-scale=1" />
-            </head>
-            <body>
-                <Providers>
-                    <Header />
-                    <main>
-                        {children}
-                    </main>
-                </Providers>
-            </body>
-        </html>
-    );
+export const metadata: Metadata = {
+  title: 'Task Master',
+  description: 'Tu lista de tareas, con estado y fecha límite.',
+};
+
+export default async function RootLayout({ children }: { children: ReactNode }) {
+  const username = await getUsername();
+
+  return (
+    <html lang="es">
+      <body>
+        <header>
+          <Link className="brand" href={username ? '/tasks' : '/'}>Task Master</Link>
+          {username ? (
+            <form action={logout}>
+              <span>{username}</span>
+              <button className="link" type="submit">Cerrar sesión</button>
+            </form>
+          ) : (
+            <Link href="/login">Iniciar sesión</Link>
+          )}
+        </header>
+        <main>{children}</main>
+      </body>
+    </html>
+  );
 }
