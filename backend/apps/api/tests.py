@@ -1,11 +1,12 @@
 import datetime
 
+from django.utils import timezone
 from rest_framework.test import APITestCase
 
 from .models import Task, User
 
-YESTERDAY = datetime.date.today() - datetime.timedelta(days=1)
-TOMORROW = datetime.date.today() + datetime.timedelta(days=1)
+YESTERDAY = timezone.localdate() - datetime.timedelta(days=1)
+TOMORROW = timezone.localdate() + datetime.timedelta(days=1)
 
 
 class TaskApiTests(APITestCase):
@@ -36,6 +37,12 @@ class TaskApiTests(APITestCase):
         response = self.client.post('/api/tasks/', {'titulo': 'Buy milk', 'descripcion': 'x' * 1001})
         self.assertEqual(response.status_code, 400)
         self.assertIn('descripcion', response.json())
+        self.assertEqual(Task.objects.count(), 0)
+
+    def test_a_short_title_or_an_unknown_status_is_a_400(self):
+        for wrong in ({'titulo': 'ab'}, {'titulo': 'Buy milk', 'estado': 'lost'}):
+            with self.subTest(wrong):
+                self.assertEqual(self.client.post('/api/tasks/', wrong).status_code, 400)
         self.assertEqual(Task.objects.count(), 0)
 
     def test_an_overdue_task_can_be_completed(self):

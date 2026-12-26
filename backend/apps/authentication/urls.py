@@ -1,17 +1,18 @@
 from django.urls import path
+from rest_framework.generics import CreateAPIView
+from rest_framework.permissions import AllowAny
+from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
 
-from dj_rest_auth.jwt_auth import get_refresh_view
-from dj_rest_auth.registration.views import RegisterView
-from dj_rest_auth.views import LoginView, LogoutView, UserDetailsView
-
-from rest_framework_simplejwt.views import TokenVerifyView
-
+from .serializers import LoginSerializer, RegisterSerializer
 
 urlpatterns = [
-    path("register/", RegisterView.as_view(), name="rest_register"),
-    path("login/", LoginView.as_view(), name="rest_login"),
-    path("logout/", LogoutView.as_view(), name="rest_logout"),
-    path("user/", UserDetailsView.as_view(), name="rest_user_details"),
-    path("token/verify/", TokenVerifyView.as_view(), name="token_verify"),
-    path("token/refresh/", get_refresh_view().as_view(), name="token_refresh"),
+    path(
+        'register/',
+        CreateAPIView.as_view(
+            serializer_class=RegisterSerializer, permission_classes=[AllowAny], authentication_classes=[]
+        ),
+        name='register',
+    ),
+    path('login/', TokenObtainPairView.as_view(serializer_class=LoginSerializer), name='login'),
+    path('token/refresh/', TokenRefreshView.as_view(), name='token_refresh'),
 ]

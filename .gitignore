@@ -140,3 +140,6 @@ certs/
 # bbdd
 db.sqlite3
 
+
+db.sqlite3
+staticfiles/
